@@ -27,8 +27,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .btn{display:inline-block;background:var(--teal);color:#fff;font:400 15px/1.3 var(--head);padding:13px 24px;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
 .btn:hover{background:var(--teal-dark)}
 .btn.line{background:none;border:1px solid #FFFFFFB3;padding:12px 26px;letter-spacing:.02em}
-.btn.open{background:none;color:var(--teal-dark);border:1px solid var(--teal);padding:12px 23px;margin-left:12px}
-.btn.open:hover{background:var(--teal);color:#fff}
 .btn.line:hover{background:#fff;color:var(--ink);border-color:#fff}
 
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;background:var(--cream);padding:8px var(--side)}
@@ -37,7 +35,6 @@ h1 a{color:#3A4148;text-decoration:none}
 nav{display:flex;flex-wrap:wrap;gap:0 clamp(16px,2.2vw,34px)}
 nav a{display:flex;align-items:center;min-height:44px;font:400 14.5px/1 var(--head);color:#565B60;text-decoration:none}
 nav a:hover{color:var(--teal)}
-nav a[aria-current]{color:var(--teal-dark);box-shadow:inset 0 -2px var(--teal)}
 
 /* 1. picture panels */
 .panels{display:flex;height:clamp(min(460px,calc(100svh - 64px)),43vw,max(316px,min(860px,calc(100svh - 120px))));background:var(--slate)}
@@ -106,40 +103,6 @@ cite{display:block;font-style:normal;font-size:14.5px;color:var(--gray);margin-t
 /* the cover file is small, so it never grows past this */
 #droid-deception .cover img{max-width:360px}
 
-/* Droid Deception image library, on its own page */
-.library{max-width:1680px;margin-inline:auto;padding:clamp(20px,2vw,34px) var(--side) clamp(56px,6vw,100px)}
-.library .top{margin-bottom:clamp(22px,2vw,32px)}
-.library h2{font:600 clamp(27px,2.6vw,42px)/1.2 var(--head);letter-spacing:-.01em;margin:2px 0 6px;text-wrap:balance}
-.library .hint{color:var(--gray);font-size:17px}
-.home{display:inline-flex;align-items:center;min-height:44px}
-.shots{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:clamp(6px,.85vw,16px)}
-.shots li{grid-column:span 7}.shots .sq{grid-column:span 4}
-.shots a{display:block;position:relative;height:100%;overflow:hidden;background:#1A0F0B}
-.shots img{width:100%;height:100%;object-fit:cover;aspect-ratio:400/714;transition:transform .5s cubic-bezier(.2,.6,.2,1)}
-.shots .sq img{aspect-ratio:1}
-.shots a::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 0 var(--teal);transition:box-shadow .2s}
-@media(hover:hover){.shots a:hover img{transform:scale(1.045)}.shots a:hover::after{box-shadow:inset 0 0 0 4px var(--teal)}.film a:hover .play{background:var(--teal-dark)}}
-.shots a:focus-visible{outline-offset:2px}
-.play{position:absolute;left:50%;top:24%;width:84px;height:84px;margin:-42px;border-radius:50%;background:var(--teal);display:grid;place-items:center;transition:background .2s}
-.play svg{width:36px;height:36px;margin-left:5px;fill:#fff}
-.tag{position:absolute;left:0;right:0;bottom:0;padding:64px 20px 18px;font:400 clamp(16px,1.35vw,21px)/1.3 var(--head);color:#fff;text-align:center;background:linear-gradient(#10141600,#101416E0 62%)}
-.viewer{width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:0;background:#14181AF7;color:#fff;overflow:hidden}
-.viewer::backdrop{background:#14181A}
-.viewer[open]{display:grid;animation:fade .22s ease-out}@keyframes fade{from{opacity:0}}
-.viewer figure{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100dvh;padding:28px clamp(16px,8vw,130px) 0}
-.stage{display:grid;place-items:center;min-height:0}
-.stage>*{max-width:100%;max-height:100%;height:auto;width:auto;min-height:0;box-shadow:0 20px 60px #0009}
-.stage img.tall,.stage video{height:100%;object-fit:contain;box-shadow:none}
-.stage img.sq{width:min(100%,560px)}
-figcaption{padding:16px 0 22px;text-align:center;font-size:16px;line-height:1.5;color:#E8EBEE}
-.count{color:#AEB6BD;margin-left:10px;white-space:nowrap}
-.viewer button{position:absolute;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#FFFFFF1F;transition:background .2s}
-.viewer button svg{width:14px;height:24px;fill:none;stroke:#fff;stroke-width:2.2}
-.viewer .shut{right:18px;top:18px}.viewer .shut svg{width:24px}
-.viewer .side{top:calc(50% - 26px)}.back{left:18px}.viewer .side.on{right:18px}
-.viewer :focus-visible{outline-color:#fff}
-@media(hover:hover){.viewer button:hover{background:var(--teal)}}
-
 /* 4. edge to edge covers */
 .more .label{padding:0 var(--side);margin:0}.label .hint{order:2;color:var(--gray)}
 html:not(.js) :is(.hint,.arrow){display:none}
@@ -189,7 +152,7 @@ footer nav a:hover{color:#fff;text-decoration:underline}
 .js .up:not(.show){opacity:0;pointer-events:none;visibility:hidden}
 
 @media(min-width:1000px){.track li{height:auto;width:auto;flex:var(--r) 1 0;aspect-ratio:var(--r)}}
-@media(max-width:1100px){.play{width:58px;height:58px;margin:-29px}.play svg{width:24px;height:24px}#show-ancestry{--open:62%}.js .panel.on{flex-grow:4}}
+@media(max-width:1100px){#show-ancestry{--open:62%}.js .panel.on{flex-grow:4}}
 @media(max-width:1100px){.features,.infos{width:min(88%,860px)}}
 @media(max-width:760px){
   header{padding-block:12px 4px}
@@ -217,13 +180,7 @@ footer nav a:hover{color:#fff;text-decoration:underline}
   .also{display:grid;grid-template-columns:repeat(3,max-content);gap:0 20px}
   .feature{grid-template-columns:minmax(0,1fr);row-gap:44px}
   .feature .cover{width:min(86%,340px);margin-inline:auto}
-  .shots{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-  .shots li,.shots .sq{grid-column:span 3}.shots .sq:nth-child(n+13){grid-column:span 2}
-  .play{top:19%;width:56px;height:56px;margin:-28px}.play svg{width:23px;height:23px}
-  .tag{padding:40px 8px 12px;font-size:15px}
-  .buy{display:flex;flex-wrap:wrap;gap:12px}.buy .also{flex-basis:100%;margin-top:0}.btn.open{margin-left:0}
-  .viewer figure{padding:74px 0 0}figcaption{padding:12px 20px 84px}
-  .viewer .side{top:auto;bottom:18px}.viewer .back{left:calc(50% - 64px)}.viewer .side.on{right:calc(50% - 64px)}
+  .buy{display:flex;flex-wrap:wrap;gap:12px}.buy .also{flex-basis:100%;margin-top:0}
   .about{grid-template-columns:minmax(0,1fr)}
   .about{background:radial-gradient(60% 26% at 60% 108%,#3A3B3D 0,#3A3B3DE6 40%,#3A3B3D00 100%),radial-gradient(30% 14% at 106% 100%,#4BA8A1 0,#3E938D 40%,#3E938D00 100%),#2C7571}
   .portrait{min-height:0;aspect-ratio:474/440}

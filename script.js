@@ -1,8 +1,6 @@
 {
   const all = (q, from = document) => [...from.querySelectorAll(q)];
 
-  // The home page has parts 1 to 4. The image library page has part 5.
-  if (document.querySelector('.panels')) {
   // 1. Panels slide open on hover, tap or keyboard focus. One is always open.
   const panels = all('.panel');
   const openPanel = p => panels.forEach(x => {
@@ -71,60 +69,8 @@
   };
   addEventListener('hashchange', route);
   route();
-  }
 
-  if (document.querySelector('.viewer')) {
-  // 5. Image library: pictures and the trailer open large. Arrows, arrow keys, swipe and Escape all work.
-  const shots = all('.shots a'), viewer = document.querySelector('.viewer');
-  const stage = viewer.querySelector('.stage'), what = viewer.querySelector('.what'), count = viewer.querySelector('.count');
-  let at = 0;
-  const show = i => {
-    at = (i + shots.length) % shots.length;
-    const link = shots[at], thumb = link.querySelector('img'), film = link.parentNode.classList.contains('film');
-    const item = document.createElement(film ? 'video' : 'img');
-    if (film) { item.controls = true; item.playsInline = true; item.poster = thumb.src; item.setAttribute('aria-label', thumb.alt); }
-    else { item.alt = thumb.alt; item.className = link.parentNode.classList.contains('sq') ? 'sq' : 'tall'; }
-    item.src = link.href;
-    stage.replaceChildren(item);
-    if (film) item.play().catch(() => {});
-    what.textContent = thumb.alt;
-    count.textContent = (at + 1) + ' of ' + shots.length;
-  };
-  const step = way => show(at + way);
-  shots.forEach((a, i) => a.addEventListener('click', e => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || !viewer.showModal) return;
-    e.preventDefault();
-    viewer.showModal();
-    document.documentElement.style.overflow = 'hidden';
-    show(i);
-  }));
-  viewer.querySelector('.back').onclick = () => step(-1);
-  viewer.querySelector('.side.on').onclick = () => step(1);
-  const tidy = () => {
-    if (!stage.firstChild) return;
-    stage.replaceChildren();
-    document.documentElement.style.overflow = '';
-    shots[at].focus();
-  };
-  const shut = () => { viewer.close(); tidy(); };
-  viewer.querySelector('.shut').onclick = shut;
-  viewer.addEventListener('close', tidy);
-  viewer.addEventListener('click', e => { if (e.target === stage || e.target.tagName === 'FIGURE') shut(); });
-  viewer.addEventListener('keydown', e => {
-    const way = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-    if (way && e.target.tagName !== 'VIDEO') { e.preventDefault(); step(way); }
-  });
-  let from = null;
-  stage.addEventListener('touchstart', e => { from = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
-  stage.addEventListener('touchend', e => {
-    const far = from === null ? 0 : e.changedTouches[0].clientX - from;
-    if (Math.abs(far) > 50 && e.target.tagName !== 'VIDEO') step(far < 0 ? 1 : -1);
-    from = null;
-  });
-
-  }
-
-  // 6. Back to top button.
+  // 5. Back to top button.
   const up = document.querySelector('.up');
   const showUp = () => up.classList.toggle('show', scrollY > 500);
   addEventListener('scroll', showUp, { passive: true });
