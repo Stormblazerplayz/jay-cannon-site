@@ -99,6 +99,7 @@ cite{display:block;font-style:normal;font-size:14.5px;color:var(--gray);margin-t
 .buy{margin-top:30px}
 .also{display:flex;flex-wrap:wrap;gap:0 clamp(16px,1.5vw,22px);margin-top:10px}
 .also a{display:inline-flex;align-items:center;min-height:44px;font-size:14.8px}
+.also .soon{grid-column:1/-1;display:flex;align-items:center;min-height:44px;font-size:14.8px;color:var(--gray)}
 
 /* the cover file is small, so it never grows past this */
 #droid-deception .cover img{max-width:360px}
@@ -178,6 +179,7 @@ footer nav a:hover{color:#fff;text-decoration:underline}
   .features,.infos{width:auto;margin-inline:var(--side)}
   .label .hint{margin-left:auto}.more .label::after{display:none}
   .also{display:grid;grid-template-columns:repeat(3,max-content);gap:0 20px}
+  .also .soon{min-height:30px}
   .feature{grid-template-columns:minmax(0,1fr);row-gap:44px}
   .feature .cover{width:min(86%,340px);margin-inline:auto}
   .buy{display:flex;flex-wrap:wrap;gap:12px}.buy .also{flex-basis:100%;margin-top:0}
